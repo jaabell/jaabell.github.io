@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Current Research Lines · José A. Abell</title>
+<style>
+  :root {
+    --bg: #0f2636;
+    --panel: #15324a;
+    --panel2: #1b3e5c;
+    --text: #eaf2f8;
+    --muted: #9fb7c9;
+    --accent: #4fd1ff;
+    --accent2: #ff8a3d;
+    --border: rgba(255,255,255,.12);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 32px 18px 56px; }
+  h1 { font-size: clamp(22px, 3.4vw, 30px); margin: 0 0 6px; }
+  .sub { color: var(--muted); font-size: 14.5px; margin: 0 0 24px; line-height: 1.6; max-width: 740px; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .chip {
+    background: var(--panel); border: 1px solid var(--border); color: var(--muted);
+    padding: 6px 13px; border-radius: 999px; font-size: 12.5px; cursor: pointer;
+    user-select: none; transition: all .15s ease;
+  }
+  .chip:hover { color: var(--text); border-color: rgba(255,255,255,.25); }
+  .chip.active { background: var(--accent); color: #06222f; border-color: var(--accent); font-weight: 600; }
+
+  .cards { display: flex; flex-direction: column; gap: 14px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 18px; transition: opacity .2s ease, max-height .2s ease;
+  }
+  .card.hidden { display: none; }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; cursor: pointer; }
+  .card-title { font-size: 16.5px; font-weight: 600; margin: 0 0 4px; }
+  .card-meta { color: var(--muted); font-size: 12px; margin: 0; }
+  .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tag {
+    font-size: 10.5px; text-transform: uppercase; letter-spacing: .04em;
+    padding: 2px 8px; border-radius: 999px; background: rgba(79,209,255,.12); color: var(--accent);
+    border: 1px solid rgba(79,209,255,.3);
+  }
+  .tag.status-active { background: rgba(111,217,138,.12); color: #6fd98a; border-color: rgba(111,217,138,.3); }
+  .toggle { color: var(--muted); font-size: 18px; line-height: 1; flex-shrink: 0; transition: transform .2s ease; }
+  .card.open .toggle { transform: rotate(45deg); }
+
+  .card-body {
+    max-height: 0; overflow: hidden; transition: max-height .25s ease;
+    font-size: 14px; line-height: 1.65; color: #dce9f2;
+  }
+  .card.open .card-body { max-height: 420px; }
+  .card-body-inner { padding-top: 12px; }
+  .card-body-inner p { margin: 0 0 10px; }
+  .card-body-inner a { color: var(--accent2); text-decoration: none; border-bottom: 1px dotted rgba(255,138,61,.5); }
+  .card-body-inner a:hover { border-bottom-style: solid; }
+
+  footer.note { margin-top: 30px; color: var(--muted); font-size: 12px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Current Research Lines</h1>
+  <p class="sub">A snapshot of what the group is working on right now — funded projects, in-flight studies and recent publications. Click a line to expand it, or filter by theme. This page isn't linked from the site navigation.</p>
+
+  <div class="filters" id="filters">
+    <div class="chip active" data-filter="all">All</div>
+    <div class="chip" data-filter="seismic">Seismic &amp; SSI</div>
+    <div class="chip" data-filter="ai">AI / ML</div>
+    <div class="chip" data-filter="hpc">HPC</div>
+    <div class="chip" data-filter="materials">Materials</div>
+    <div class="chip" data-filter="structural">Structural</div>
+  </div>
+
+  <div class="cards" id="cards">
+
+    <div class="card" data-tags="ai seismic hpc">
+      <div class="card-head">
+        <div>
+          <p class="card-title">AI- and HPC-driven performance-based seismic design</p>
+          <p class="card-meta">FONDECYT Regular 1261870 · ANID · Principal Investigator · 2026–</p>
+          <div class="card-tags">
+            <span class="tag status-active">Active grant</span>
+            <span class="tag">AI / ML</span>
+            <span class="tag">HPC</span>
+            <span class="tag">Seismic &amp; SSI</span>
+          </div>
+        </div>
+        <div class="toggle">+</div>
+      </div>
+      <div class="card-body"><div class="card-body-inner">
+        <p>Performance-based earthquake engineering needs many high-fidelity runs to build fragility curves, but high-fidelity soil-structure-interaction models are too slow to iterate on during design. This project trains neural macro-elements on high-fidelity simulations (including the domain reduction method for 3D wave input) and combines them with HPC, aiming to make performance-based design fast enough to actually use.</p>
+        <p><a href="/pages/project-fondecyt-1261870.html">Project page →</a></p>
+      </div></div>
+    </div>
+
+    <div class="card" data-tags="materials">
+      <div class="card-head">
+        <div>
+          <p class="card-title">Early-age cracking in mass concrete</p>
+          <p class="card-meta">FONDEF IDeA ID26I10834 · ANID · Director · 2026–2028 · with Melón Hormigones &amp; ASDEA Engineering</p>
+          <div class="card-tags">
+            <span class="tag status-active">Active grant</span>
+            <span class="tag">Materials</span>
+          </div>
+        </div>
+        <div class="toggle">+</div>
+      </div>
+      <div class="card-body"><div class="card-body-inner">
+        <p>Large concrete pours (mine foundations, dams, bridge piers, port structures) can crack in their first hours and days as cement hydration heat builds up unevenly. This project couples thermo-mechanical simulation with on-site monitoring to predict — and help prevent — that early-age thermal cracking, moving practice away from purely prescriptive temperature limits.</p>
+        <p><a href="/pages/project-fondef-id26i10834.html">Project page →</a></p>
+      </div></div>
+    </div>
+
+    <div class="card" data-tags="seismic">
+      <div class="card-head">
+        <div>
+          <p class="card-title">Near-fault ground motion variability: the San Ramón Fault</p>
+          <p class="card-meta">Grew out of FONDECYT de Iniciación 11220530 (completed 2025) · with Patricio Palacios B. &amp; Nicolás Mora Bowen</p>
+          <div class="card-tags">
+            <span class="tag">Seismic &amp; SSI</span>
+          </div>
+        </div>
+        <div class="toggle">+</div>
+      </div>
+      <div class="card-body"><div class="card-body-inner">
+        <p>How wrong can a seismic demand estimate be if you only run one rupture scenario? A November 2026 paper at PBD-V (Puerto Varas) ran 72 soil-structure-interaction analyses — stochastic Mw 6.5/6.6 ruptures on the San Ramón Fault, three sites from 3.3 to 22.5 km away — and found inter-realization displacement differences exceeding 100% at the nearest site. Comes with a full 3D interactive data explorer.</p>
+        <p><a href="/posts/2026/structural-response-sensitivity-rupture-parameters-san-ramon-fault.html">Paper &amp; explorer →</a></p>
+      </div></div>
+    </div>
+
+    <div class="card" data-tags="structural">
+      <div class="card-head">
+        <div>
+          <p class="card-title">Dynamic amplification in isolated shear walls</p>
+          <p class="card-meta">Engineering Structures, Vol. 358 · Featured Paper Award, October 2026</p>
+          <div class="card-tags">
+            <span class="tag">Structural</span>
+          </div>
+        </div>
+        <div class="toggle">+</div>
+      </div>
+      <div class="card-body"><div class="card-body-inner">
+        <p>A parametric study of dynamic shear amplification in reinforced-concrete shear walls, using high-fidelity layered shell finite-element models — about 1,460 numerical models run, 343 meeting convergence and capacity criteria. The resulting paper, with Patricio Palacios B., Nicolás Mora Bowen and Rafael Delpiano, was selected by the journal's Editors-in-Chief for a Featured Paper Award.</p>
+        <p><a href="/posts/2026/paper17-dynamic-amplification-of-isolated-shear-walls-insights-from-layered-shell-modeling.html">Paper →</a> · <a href="/posts/2026/featured-paper-award-dynamic-amplification-shear-walls.html">Award announcement →</a></p>
+      </div></div>
+    </div>
+
+    <div class="card" data-tags="hpc">
+      <div class="card-head">
+        <div>
+          <p class="card-title">HPC solver benchmarking &amp; cluster engineering</p>
+          <p class="card-meta">Esmeralda cluster, Universidad de los Andes</p>
+          <div class="card-tags">
+            <span class="tag">HPC</span>
+          </div>
+        </div>
+        <div class="toggle">+</div>
+      </div>
+      <div class="card-body"><div class="card-body-inner">
+        <p>Keeping the group's in-house HPC capability sharp: a head-to-head benchmark of OpenSeesMP, Kratos Multiphysics and FEniCSx on the same nonlinear steel I-beam problem (November 2026, with an interactive 3D explorer), and an October 2026 cluster upgrade — 100G networking, diskless nodes and an RTX 5090 pilot for GPU-accelerated solves.</p>
+        <p><a href="/posts/2026/opensees-vs-kratos-vs-fenicsx-benchmark.html">Solver benchmark →</a> · <a href="/posts/2026/upgrading-my-opensees-supercomputer.html">Cluster upgrade →</a></p>
+      </div></div>
+    </div>
+
+  </div>
+
+  <footer class="note">Not indexed, not linked from the menu — just a quick overview. See the <a href="/pages/03research-projects.html" style="color:var(--muted)">full projects page</a> for details on funding and open positions.</footer>
+</div>
+
+<script>
+  const cards = Array.from(document.querySelectorAll('.card'));
+  document.querySelectorAll('.card-head').forEach(head => {
+    head.addEventListener('click', () => head.closest('.card').classList.toggle('open'));
+  });
+  document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      const f = chip.dataset.filter;
+      cards.forEach(card => {
+        const tags = card.dataset.tags.split(' ');
+        card.classList.toggle('hidden', f !== 'all' && !tags.includes(f));
+      });
+    });
+  });
+</script>
+</body>
+</html>
