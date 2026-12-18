@@ -557,7 +557,7 @@
         return "<tr" + (r.prov ? " class='prov'" : "") + "><td><b>" + r.m + (r.prov ? "*" : "") + "</b></td><td>" + r.what + "</td><td class='n'>" + r.push + "</td>" + c(r.x1) + c(r.x3) + c(r.toc) + "</tr>";
       }).join("");
       var t = Hd("", 170, 730, 1640, "<table class='tb' style='position:static;width:1640px'>" + hd + body + "</table>", 2); t.style.position = "absolute";
-      Hd("note", 170, 985, 1640, "Bounded seeds of 3 (p6r: 1). Runs that leave stop at " + D.status.stop_x3 + " (×3) and " + D.status.stop_toc + " (Tocopilla). * Provisional, seed 0 only, not yet written up. As of " + D.status.asof + ".", 2);
+      Hd("note", 170, 985, 1640, "Bounded seeds of 3. p4 and p5b runs that leave stop at " + D.status.stop_x3 + " (×3) and " + D.status.stop_toc + " (Tocopilla); p6 stop times in brackets. † Seed 2's pushover stopped at increment 18 of 29. As of " + D.status.asof + ".", 2);
     }
   });
 
@@ -574,13 +574,14 @@
         ["Damage memory", "Crack width + crushing", "no", "not adopted", "Physically clearer, but the criteria were not met: 0.102 / 0.045 / 0.062 / 0.093."],
         ["Damage memory", "Running maximum", "no", "not adopted", "$s_1 = \\max(s_0, g)$. Best single-storey errors (0.059 / 0.034 / 0.066 / 0.092), but one depth diverged in 8 of 18 building histories."],
         ["Integration", "Neural ODE", "no", "not adopted", "$\\dot Q = g_\\theta\\,|\\dot q|$ over 4 substeps. Works only at the training step: 2× or 5× steps fail. 4.5× the cost."],
-        ["Training", "Force loss on solver steps (p6)", "pend", "pending", "Strong motions fail because the element's own force error feeds back. p6 trains on that loop. Seed 0 (provisional): pushover 0.023, ×1 bounded, ×3 and Tocopilla still diverge; single-storey mean 0.127 (in use: 0.067)."]
+        ["Training", "Force loss on solver steps (p6)", "no", "not adopted", "Trains on the loop where the element's own force error feeds back. 3 seeds: helps the random path slightly (3 of 3 seeds), no pass or fail changes. Records still diverge by 1.7 s. Single storey 0.175 / 0.070 / 0.146 / 0.178."]
       ];
       cards.forEach(function (c, i) {
         var x = 96 + (i % 3) * 594, y = 290 + Math.floor(i / 3) * 300;
         Hd("card", x, y, 540, "<div class='k'>" + c[0] + "</div><h3>" + c[1] + "</h3><span class='chip " + c[2] + "'>" + c[3] + "</span><p>" + c[4] + "</p>", i);
       });
       Hd("note", 96, 900, 1700, "Shear error on the held-out paths random / 570 kN / bimoment / varying axial load, closed loop, mean of 3 seeds.", 0);
+      Hd("cap", 96, 945, 1700, "<b class='nl'>Running now:</b> noise regularization of the rollout (p6n03, p6n10), a diagnosis of gradient flow through the rollout, and a second neural-ODE round.", 5);
     }
   });
 
@@ -616,8 +617,8 @@
     n: 4,
     build: function () {
       var items = [
-        ["Decide on the force loss (p6) when its seeds finish", "Today. The criteria were fixed before training."],
-        ["Second round: short-span tests and the bottom bimoment of every single-storey path", "30 reruns that record the bottom edge: 7 packed, the rest running."],
+        ["Make the rollout robust: noise regularization (p6n03, p6n10) and a gradient-flow diagnosis", "Running. The force loss (p6) was not adopted: no pass or fail changed."],
+        ["Second round: short-span tests and the bottom bimoment of every single-storey path", "30 reruns that record the bottom edge: 22 packed (13:20), the rest running."],
         ["Pass the earthquake tests: stg_3 ×3 to 8 s, Tocopilla ×4 to 12 s", "No element stays bounded on either yet."],
         ["Choose the damage memory", "None, 12 features, crack width or running maximum."],
         ["A longer cyclic test, to reach strength loss", "No drop up to 20 mm so far. Waiting for a decision."]
