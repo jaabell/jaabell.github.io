@@ -1,0 +1,101 @@
+/* Neural Elements status deck: white 1920x1080 stage, APE blue, Archivo Narrow, little text */
+:root { --font: "Archivo Narrow", "Arial Narrow", sans-serif; --ink: #1d1d1e; --gris: #5a5a5a; --ape: #184d76;
+        --red: #c0392b; --purple: #7b4fa0; --light: #e3e7eb; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0f1418; font-family: var(--font); color: var(--ink); }
+#deck { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; background: #fff;
+        overflow: hidden; cursor: default; user-select: none; }
+#svg { position: absolute; inset: 0; font-family: var(--font); }
+#txt { position: absolute; inset: 0; pointer-events: none; }
+
+#head { position: absolute; left: 96px; top: 62px; right: 96px; pointer-events: none; }
+#kick { font-size: 22px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ape); }
+#title { font-size: 54px; font-weight: 700; line-height: 1.08; margin-top: 8px; max-width: 1600px; }
+#sub { font-size: 25px; color: var(--gris); margin-top: 10px; max-width: 1500px; }
+#deck[data-slide="0"] #head { display: none; }
+.nl { color: var(--purple); font-weight: 700; }
+.hf { color: var(--red); font-weight: 700; }
+.ape { color: var(--ape); font-weight: 700; }
+
+#foot { position: absolute; left: 0; right: 0; bottom: 0; height: 46px; display: flex; align-items: center; gap: 24px;
+        padding: 0 96px; font-size: 17px; color: var(--gris); }
+#prog { flex: 1; height: 3px; background: var(--light); }
+#bar { height: 3px; background: var(--ape); width: 0; transition: width 0.5s; }
+#flogo { height: 30px; }
+#deck[data-slide="0"] #foot { opacity: 0; }
+#hint { position: absolute; left: 96px; bottom: 40px; font-size: 17px; color: #9aa3ab; display: none; }
+#deck[data-slide="0"] #hint { display: block; }
+
+/* step build-up */
+[data-step] { opacity: 0; transition: opacity 0.6s ease; }
+[data-step].on { opacity: 1; }
+[data-step].dim { opacity: 0.22; }
+path.draw { transition: stroke-dashoffset var(--dur, 2.2s) ease-in-out, opacity 0.3s; }
+
+/* positioned text */
+.t { position: absolute; font-size: 24px; line-height: 1.3; }
+.cap { position: absolute; font-size: 19px; color: var(--gris); line-height: 1.3; }
+.note { position: absolute; font-size: 18px; color: #8a9197; font-style: italic; line-height: 1.3; }
+.big { font-size: 40px; font-weight: 700; }
+.stat { position: absolute; width: 470px; font-size: 22px; line-height: 1.25; color: #3a4048; padding: 4px 0 4px 18px; border-left: 5px solid var(--ape); }
+.stat b { display: block; font-size: 36px; color: var(--ape); }
+.stat.red { border-left-color: var(--red); } .stat.red b { color: var(--red); }
+.stat.pur { border-left-color: var(--purple); } .stat.pur b { color: var(--purple); }
+.callout { position: absolute; font-size: 30px; font-weight: 700; color: var(--ape); line-height: 1.2; }
+.caveat { position: absolute; font-size: 21px; color: var(--red); border-left: 4px solid var(--red); padding: 4px 0 4px 14px; line-height: 1.3; }
+.eqk { position: absolute; white-space: nowrap; }
+.eqk .katex { font-size: 38px; color: var(--ink); }
+.eqk.sm .katex { font-size: 30px; }
+.eqk.xs .katex { font-size: 25px; }
+.eqk.lg .katex { font-size: 52px; }
+.lab { position: absolute; font-size: 20px; color: var(--gris); text-align: center; }
+
+/* title */
+.titlebox { position: absolute; left: 96px; top: 170px; width: 1080px; }
+.titlebox .t-kick { font-size: 22px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ape); font-weight: 700; }
+.titlebox h1 { font-size: 96px; line-height: 1.0; margin: 22px 0 18px; font-weight: 700; color: var(--ink); }
+.titlebox h2 { font-size: 40px; line-height: 1.15; margin: 0 0 60px; font-weight: 400; color: var(--ape); }
+.titlebox .authors { font-size: 30px; font-weight: 700; }
+.titlebox .affil { font-size: 24px; color: var(--gris); margin-top: 6px; }
+.logo-title { height: 70px; margin-top: 54px; }
+.titleimg { position: absolute; right: 230px; top: 110px; height: 860px; filter: drop-shadow(0 18px 26px rgba(16,32,48,0.18)); }
+
+/* modes list (edge slide) */
+.mode { position: absolute; left: 1080px; width: 760px; font-size: 26px; padding: 10px 0 10px 22px; border-left: 4px solid #dfe4e8; color: #9aa3ab; transition: all 0.4s; }
+.mode b { font-size: 30px; }
+.mode .katex { font-size: 28px; }
+.mode.cur { color: var(--ink); border-left-color: var(--purple); background: linear-gradient(90deg, rgba(123,79,160,0.08), rgba(123,79,160,0)); }
+.mode.cur b { color: var(--purple); }
+
+/* tables */
+table.tb { position: absolute; border-collapse: collapse; font-size: 23px; }
+table.tb th { font-weight: 700; color: var(--ape); text-align: left; padding: 6px 18px 8px 0; border-bottom: 2px solid var(--ape); font-size: 21px; }
+table.tb td { padding: 7px 18px 7px 0; border-bottom: 1px solid #e3e7eb; }
+table.tb td.n { text-align: right; font-variant-numeric: tabular-nums; }
+table.tb tr.pend td { color: #9aa3ab; font-style: italic; }
+.ok { color: #2e7d4f; font-weight: 700; } .bad { color: var(--red); font-weight: 700; }
+
+/* cards (what we tried) */
+.card { position: absolute; width: 540px; height: 260px; padding: 22px 26px; border-radius: 8px; background: #f5f7f9; }
+.card h3 { margin: 0 0 6px; font-size: 30px; color: var(--ink); }
+.card .k { font-size: 18px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ape); font-weight: 700; }
+.card p { margin: 8px 0 0; font-size: 21px; line-height: 1.3; color: #3a4048; }
+.card .katex { font-size: 23px; }
+.chip { position: absolute; right: 22px; top: 22px; font-size: 17px; font-weight: 700; padding: 3px 10px; border-radius: 12px; color: #fff; }
+.chip.std { background: var(--ape); } .chip.no { background: #8a9197; } .chip.pend { background: #b08a2e; } .chip.open { background: var(--purple); }
+
+/* next steps */
+.tk { position: absolute; left: 160px; width: 1500px; font-size: 32px; line-height: 1.25; }
+.tk span { position: absolute; left: -64px; top: -2px; width: 44px; height: 44px; border-radius: 22px; background: var(--ape); color: #fff;
+           display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 700; }
+.tk small { display: block; font-size: 22px; color: var(--gris); margin-top: 4px; }
+
+/* svg text */
+.axlab { font-size: 22px; fill: var(--ink); }
+.tick { font-size: 18px; fill: var(--gris); }
+.slab { font-size: 22px; font-weight: 700; }
+.small { font-size: 19px; fill: var(--gris); }
+.boxlab { font-size: 26px; font-weight: 700; fill: #fff; }
+.mid { text-anchor: middle; }
+#deck.instant [data-step] { transition: none !important; }
+table.tb tr.prov td { font-style: italic; }
