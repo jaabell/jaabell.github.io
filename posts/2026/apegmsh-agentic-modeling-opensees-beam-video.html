@@ -7,21 +7,21 @@
     <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>apeGmsh: Agentic Finite-Element Modeling in OpenSees (new video, in Spanish)</title>
+    <title>apeGmsh: modelación agéntica para OpenSees (nuevo video, en español)</title>
 
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <meta name="author" content="jaabell" />
-    <meta name="description" content="New video (in Spanish): an AI agent builds and runs a continuum finite-element model of a cantilever beam in OpenSees with apeGmsh, pushing it to plastic hinge formation on our HPC cluster." />
+    <meta name="description" content="Nuevo video (en español): un agente de IA modela y corre una viga empotrada con elementos finitos continuos en OpenSees usando apeGmsh, hasta ver formarse las rótulas plásticas en nuestro clúster." />
     <meta name="keywords" content="OpenSees, apeGmsh, AI, HPC, Finite Elements, YouTube, Español">
 <!-- Facebook and Twitter integration -->
 <meta property="og:site_name" content="Jose Abells Reasearch Blog"/>
-<meta property="og:title" content="apeGmsh: Agentic Finite-Element Modeling in OpenSees (new video, in Spanish)"/>
-<meta property="og:description" content="New video (in Spanish): an AI agent builds and runs a continuum finite-element model of a cantilever beam in OpenSees with apeGmsh, pushing it to plastic hinge formation on our HPC cluster."/>
+<meta property="og:title" content="apeGmsh: modelación agéntica para OpenSees (nuevo video, en español)"/>
+<meta property="og:description" content="Nuevo video (en español): un agente de IA modela y corre una viga empotrada con elementos finitos continuos en OpenSees usando apeGmsh, hasta ver formarse las rótulas plásticas en nuestro clúster."/>
 <meta property="og:url" content="https://joseabell.com/posts/2026/apegmsh-agentic-modeling-opensees-beam-video.html"/>
 <meta property="og:type" content="article"/>
 <meta property="article:published_time" content="2026-12-29 18:27:46-08:00"/>
-<meta property="article:modified_time" content="2026-12-29 18:27:46-08:00"/>
+<meta property="article:modified_time" content="2026-12-30 10:00:00-08:00"/>
 <meta property="article:author" content="https://joseabell.com/author/jaabell.html">
 <meta property="article:section" content="OpenSees"/>
     <meta property="article:tag" content="OpenSees"/>
@@ -148,7 +148,7 @@
         <div id="fh5co-main">
 
     <div class="fh5co-narrow-content article-content">
-        <h1 class="fh5co-heading-colored">apeGmsh: Agentic Finite-Element Modeling in OpenSees (new video, in Spanish)</h1>
+        <h1 class="fh5co-heading-colored">apeGmsh: modelación agéntica para OpenSees (nuevo video, en español)</h1>
 
         <div>by
                 <a href="author/jaabell.html">jaabell</a> - Tue, 29 Dec 2026
@@ -171,28 +171,29 @@
 <iframe width="640" height="480" src="https://www.youtube.com/embed/qlC2lyNFEk4" frameborder="0" allowfullscreen></iframe>
 </div>
 
-<p>New video on the channel, <strong>in Spanish</strong>: I hand an AI agent a one-line prompt and watch it model a fixed-end beam with continuum finite elements in OpenSees, run it in parallel on our cluster, and hand back the load–displacement curve and von Mises stress field — all the way to visible plastic hinges.</p>
+<p>Nuevo video en el canal: le pido a un agente de IA que modele una viga empotrada con elementos finitos continuos en OpenSees, la corra en paralelo en nuestro clúster, y me entregue la curva carga-desplazamiento y las tensiones de von Mises — hasta ver formarse las rótulas plásticas.</p>
 <!-- PELICAN_END_SUMMARY -->
 
-<p>The video walks through <strong>apeGmsh</strong>, the Gmsh/OpenSees framework our Ladruño research group develops together with Nicolás Mora Bowen. I ask an AI agent to mesh a fixed-end beam with 8-node hexahedral continuum elements — close to 90,000 degrees of freedom — run it in parallel on the cluster, and report back the load–displacement response and stress field. We then go through what the agent actually produced: the Gmsh geometry script, the OpenSees model (materials, elements, loads, analysis), and the post-processing in apeGmsh's own viewer, ending with an animation of the von Mises field as plastic hinges form.</p>
-<p><strong>Chapters:</strong></p>
+<p>En este video muestro cómo hacer modelación estructural agéntica con <strong>apeGmsh</strong>, el framework que desarrollamos en el grupo de investigación Ladruño de la Universidad de los Andes (Chile) junto a Nicolás Mora Bowen. Le pido a un agente de IA que modele una viga empotrada con elementos finitos continuos (hexaedros de 8 nodos, cerca de 90.000 grados de libertad), la corra en paralelo en nuestro clúster y me entregue la curva carga-desplazamiento y las tensiones de von Mises, hasta ver formarse las rótulas plásticas.</p>
+<p>Revisamos juntos lo que hace el agente: el script de geometría en Gmsh, el modelo en OpenSees, el análisis con control de desplazamiento y el postproceso en el visualizador de apeGmsh.</p>
+<p><strong>Capítulos:</strong></p>
 <ul>
-<li>0:00 Introduction: what is apeGmsh?</li>
-<li>2:29 Herder and the agents</li>
-<li>4:22 The prompt: a beam with continuum finite elements</li>
-<li>6:29 Our HPC cluster</li>
-<li>9:10 First model in the viewer: 29,000 nodes</li>
-<li>11:44 Reviewing the geometry script (Gmsh + apeGmsh)</li>
-<li>16:23 Running in parallel on the cluster</li>
-<li>18:35 The OpenSees model: material, elements, loads and analysis</li>
-<li>27:28 Results: load–displacement curve</li>
-<li>29:26 The deformed shape in the viewer</li>
-<li>32:11 Stress post-processing</li>
-<li>38:19 Plastic hinges: von Mises animation</li>
-<li>40:57 Sign-off</li>
+<li>00:00 Introducción: ¿qué es apeGmsh?</li>
+<li>02:29 Herder y los agentes</li>
+<li>04:22 El prompt: una viga con elementos finitos continuos</li>
+<li>06:29 Nuestro clúster de supercómputo</li>
+<li>09:10 Primer modelo en el visualizador: 29.000 nodos</li>
+<li>11:44 Revisando el script de geometría (Gmsh + apeGmsh)</li>
+<li>16:23 Corriendo en paralelo en el clúster</li>
+<li>18:35 El modelo en OpenSees: material, elementos, cargas y análisis</li>
+<li>27:28 Resultados: curva carga-desplazamiento</li>
+<li>29:26 La deformada en el visualizador</li>
+<li>32:11 Postproceso de tensiones</li>
+<li>38:19 Rótulas plásticas: animación de von Mises</li>
+<li>40:57 Despedida</li>
 </ul>
-<p><strong>Code:</strong> apeGmsh is open source, on GitHub at <a href="https://github.com/nmorabowen/apeGmsh">nmorabowen/apeGmsh</a>.</p>
-<p>If you understand Spanish and want more content en castellano, say so in the comments — that's exactly what the video asks too.</p>
+<p><strong>Código:</strong> apeGmsh es de código abierto, en GitHub en <a href="https://github.com/nmorabowen/apeGmsh">nmorabowen/apeGmsh</a>.</p>
+<p>¿Les interesa este tipo de contenido en castellano? Déjenme en los comentarios qué les gustaría ver modelado.</p>
 <p>¡Larga vida al Ladruño!</p></p>
         </div>
     </div>
